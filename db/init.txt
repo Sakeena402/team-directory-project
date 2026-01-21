@@ -1,0 +1,30 @@
+<cftry>
+
+  <cfquery datasource="teamDB">
+    CREATE TABLE Employees (
+      ID INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+      FirstName VARCHAR(100) NOT NULL,
+      LastName VARCHAR(100) NOT NULL,
+      Role VARCHAR(100) NOT NULL
+    )
+  </cfquery>
+
+  <cfquery datasource="teamDB">
+    INSERT INTO Employees (FirstName, LastName, Role) VALUES
+    ('Sakeena', 'Fatima', 'Software Engineer'),
+    ('Ali', 'Khan', 'QA Engineer'),
+    ('Sara', 'Ahmed', 'Product Manager'),
+    ('Omar', 'Malik', 'DevOps Engineer'),
+    ('Noor', 'Hussain', 'UI Designer')
+  </cfquery>
+
+  <cfoutput>Employees table created and seeded successfully.</cfoutput>
+
+  <cfcatch>
+    <cfoutput>Error: #cfcatch.message#</cfoutput>
+  </cfcatch>
+
+</cftry>
+//http://localhost:8500/api/employees/EmployeeController.cfc?method=getAll
+
+//http://localhost:8500/api/employees/EmployeeController.cfc?method=search&q=Ali
